@@ -10,8 +10,11 @@ async function request(url, options) {
   return data;
 }
 
-export function getSalaries(department) {
-  const query = department ? `?department=${encodeURIComponent(department)}` : "";
+export function getSalaries(department, yearMonth) {
+  const params = [];
+  if (department) params.push(`department=${encodeURIComponent(department)}`);
+  if (yearMonth) params.push(`yearMonth=${encodeURIComponent(yearMonth)}`);
+  const query = params.length > 0 ? `?${params.join("&")}` : "";
   return request(`${BASE_URL}${query}`);
 }
 
@@ -37,6 +40,19 @@ export function deleteSalary(id) {
   });
 }
 
-export function getSummary() {
-  return request(`${BASE_URL}/summary`);
+export function getSummary(yearMonth) {
+  const query = yearMonth ? `?yearMonth=${encodeURIComponent(yearMonth)}` : "";
+  return request(`${BASE_URL}/summary${query}`);
+}
+
+export function getYearMonths() {
+  return request(`${BASE_URL}/year-months`);
+}
+
+export function copyPreviousMonth(yearMonth) {
+  return request(`${BASE_URL}/copy-previous`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ yearMonth })
+  });
 }

@@ -4,6 +4,7 @@ public class EmployeeSalary {
     private Long id;
     private String name;
     private String department;
+    private String yearMonth;
     private Double baseSalary;
     private Double bonus;
     private Double deduction;
@@ -11,10 +12,11 @@ public class EmployeeSalary {
     public EmployeeSalary() {
     }
 
-    public EmployeeSalary(Long id, String name, String department, Double baseSalary, Double bonus, Double deduction) {
+    public EmployeeSalary(Long id, String name, String department, String yearMonth, Double baseSalary, Double bonus, Double deduction) {
         this.id = id;
         this.name = name;
         this.department = department;
+        this.yearMonth = yearMonth;
         this.baseSalary = baseSalary;
         this.bonus = bonus;
         this.deduction = deduction;
@@ -46,6 +48,14 @@ public class EmployeeSalary {
 
     public void setDepartment(String department) {
         this.department = department;
+    }
+
+    public String getYearMonth() {
+        return yearMonth;
+    }
+
+    public void setYearMonth(String yearMonth) {
+        this.yearMonth = yearMonth;
     }
 
     public Double getBaseSalary() {
