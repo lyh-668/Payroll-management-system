@@ -78,12 +78,12 @@ const submitForm = async () => {
   successMessage.value = "";
   try {
     const payload = {
-      name: form.name.trim(),
-      department: form.department.trim(),
-      yearMonth: form.yearMonth.trim(),
-      baseSalary: Number(form.baseSalary),
-      bonus: Number(form.bonus),
-      deduction: Number(form.deduction)
+      name: (form.name ?? "").trim(),
+      department: (form.department ?? "").trim(),
+      yearMonth: (form.yearMonth ?? "").trim(),
+      baseSalary: Number(form.baseSalary ?? 0),
+      bonus: Number(form.bonus ?? 0),
+      deduction: Number(form.deduction ?? 0)
     };
     let message = "";
     if (editingId.value) {
@@ -102,13 +102,14 @@ const submitForm = async () => {
 };
 
 const editRow = (row) => {
+  if (!row) return;
   editingId.value = row.id;
-  form.name = row.name;
-  form.department = row.department;
-  form.yearMonth = row.yearMonth;
-  form.baseSalary = row.baseSalary;
-  form.bonus = row.bonus;
-  form.deduction = row.deduction;
+  form.name = row.name ?? "";
+  form.department = row.department ?? "";
+  form.yearMonth = row.yearMonth ?? "";
+  form.baseSalary = row.baseSalary ?? 0;
+  form.bonus = row.bonus ?? 0;
+  form.deduction = row.deduction ?? 0;
 };
 
 const removeRow = async (id) => {
@@ -206,14 +207,14 @@ onMounted(() => {
         </thead>
         <tbody>
           <tr v-for="row in salaries" :key="row.id">
-            <td>{{ row.id }}</td>
-            <td>{{ row.yearMonth }}</td>
-            <td>{{ row.name }}</td>
-            <td>{{ row.department }}</td>
-            <td>{{ row.baseSalary }}</td>
-            <td>{{ row.bonus }}</td>
-            <td>{{ row.deduction }}</td>
-            <td>{{ row.actualSalary.toFixed(2) }}</td>
+            <td>{{ row.id ?? '-' }}</td>
+            <td>{{ row.yearMonth ?? '-' }}</td>
+            <td>{{ row.name ?? '-' }}</td>
+            <td>{{ row.department ?? '-' }}</td>
+            <td>{{ row.baseSalary ?? 0 }}</td>
+            <td>{{ row.bonus ?? 0 }}</td>
+            <td>{{ row.deduction ?? 0 }}</td>
+            <td>{{ (row.actualSalary ?? 0).toFixed(2) }}</td>
             <td>
               <button class="small" @click="editRow(row)">编辑</button>
               <button class="small danger" @click="removeRow(row.id)">删除</button>
