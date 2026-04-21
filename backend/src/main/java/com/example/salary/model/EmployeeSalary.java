@@ -23,7 +23,10 @@ public class EmployeeSalary {
     }
 
     public Double getActualSalary() {
-        return baseSalary + bonus - deduction;
+        double base = baseSalary != null ? baseSalary : 0D;
+        double bonusVal = bonus != null ? bonus : 0D;
+        double ded = deduction != null ? deduction : 0D;
+        return base + bonusVal - ded;
     }
 
     public Long getId() {
